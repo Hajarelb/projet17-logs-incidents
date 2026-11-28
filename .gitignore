@@ -1,0 +1,21 @@
+# Données (trop lourdes, à télécharger séparément)
+data/*
+!data/.gitkeep
+
+# Fichiers Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Variables d'environnement et secrets
+.env
+
+# Volumes et fichiers générés par Docker/services
+volumes/
+*.log
+
+# Fichiers système et éditeur
+.DS_Store
+.vscode/
+.idea/
