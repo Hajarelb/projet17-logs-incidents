@@ -49,9 +49,18 @@ L'exploration complète est dans docs/exploration.md.
 
 - [x] Étape 1 : environnement et dépôt
 - [x] Étape 2 : exploration des données
-- [ ] Étape 3 : Kafka et producteur
+- [x] Étape 3 : Kafka et producteur
 - [ ] Étape 4 : archivage HDFS
 - [ ] Étape 5 : Spark Structured Streaming
 - [ ] Étape 6 : Elasticsearch
 - [ ] Étape 7 : Kibana et alerte
 - [ ] Étape 8 : documentation finale
+
+## Démarrage rapide
+
+    docker compose up -d
+    python3 -m venv .venv && source .venv/bin/activate
+    pip install -r producer/requirements.txt
+    python producer/producer.py samples/nasa_sample_1000.txt --rate 500
+
+Voir docs/etape-3-kafka.md pour le détail.
