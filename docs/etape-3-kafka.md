@@ -29,13 +29,13 @@
 
 Test manuel de Kafka (producteur et consommateur console, topic test) :
 
-![Test console Kafka](images/etape3-test-console-kafka.png)
+![Test console Kafka](images/etape3-console-test.png)
 
 Envoi de l'échantillon de 1000 lignes et vérification des offsets
 (179 + 666 + 155 = 1000) :
 
-![Échantillon et offsets](images/etape3-echantillon-offsets.png)
+![Échantillon et offsets](images/etape3-samples-test.png)
 
 Test de débit : 100000 lignes en 0,8 s (environ 125000 lignes par seconde) :
 
-![Débit du producteur](images/etape3-debit-100k.png)
+![Débit du producteur](images/etape3-debit-test.png)
