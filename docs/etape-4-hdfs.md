@@ -31,3 +31,63 @@
 - "docker compose down" supprime les conteneurs et donc les données HDFS
   (pas de volumes). Utiliser "docker compose stop" pour garder les données.
 - Les droits 777 sur /logs et /checkpoints sont réservés à ce TP local.
+
+## Résultats de validation
+
+| Contrôle | Résultat |
+|----------|----------|
+| Messages dans Kafka (topic nasa-logs) | 3 461 613 |
+| Lignes archivées dans HDFS | 3 461 613 |
+| Ligne illisible | rangée dans date=invalide/hour=invalide (contenu : alyssa.p) |
+| DataNodes actifs | 1 |
+| Taille archivée | 366,64 Mo répartis en 1 720 blocs |
+
+Les deux totaux sont identiques : l'archivage n'a ni perdu ni dupliqué de ligne.
+
+## Observations
+
+- Petits fichiers : 366,64 Mo pour 1 720 blocs, soit environ 0,2 Mo par bloc,
+  très en dessous de la taille de bloc HDFS. C'est la conséquence du
+  partitionnement horaire combiné aux lots. Sans gravité sur ce volume, mais
+  à surveiller en production (chaque fichier consomme de la RAM du NameNode).
+- Réplication : le premier rapport dfsadmin indiquait 1697 blocs
+  sous-répliqués. Le conteneur Spark utilisait le facteur par défaut (3)
+  au lieu du facteur 1 défini pour notre unique DataNode. Correction :
+  hdfs dfs -setrep -R 1 sur les dossiers existants, et option
+  spark.hadoop.dfs.replication=1 dans docker-compose.yml.
+
+## Captures
+
+Interface web du NameNode (Live Nodes = 1, Safemode off) :
+
+![Vue d'ensemble HDFS](images/etape4-hdfs-webui-overview.png)
+
+Informations sur le DataNode :
+
+![DataNode](images/etape4-hdfs-datanode.png)
+
+Arborescence partitionnée par date dans /logs/nasa/raw :
+
+![Navigateur de fichiers HDFS](images/etape4-hdfs-navigateur-fichiers.png)
+
+Comptage des lignes archivées dans HDFS (3 461 613) :
+
+![Comptage HDFS](images/etape4-comptage-hdfs.png)
+
+Ligne illisible isolée dans date=invalide :
+
+![Ligne invalide](images/etape4-ligne-invalide.png)
+
+Rapport dfsadmin après correction de la réplication :
+
+![Rapport dfsadmin](images/etape4-rapport-dfsadmin.png)
+
+## Pour l'étape 5 (relais)
+
+- Kafka depuis un conteneur : kafka:29092, topic nasa-logs.
+- HDFS depuis un conteneur : hdfs://namenode:8020 (droits 777 sur /logs et /checkpoints).
+- Le service spark-archiver (profil "jobs") est un modèle : l'étape 5 peut
+  ajouter un service du même type pour le job de taux d'erreur glissant.
+- Utiliser un autre dossier de checkpoint que /checkpoints/archive_raw.
+- Les logs sont des lignes brutes : le parsing des champs (statut, horodatage)
+  reste à faire dans Spark.

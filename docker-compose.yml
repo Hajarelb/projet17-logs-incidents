@@ -60,4 +60,5 @@ services:
       --driver-memory 1g
       --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3
       --conf spark.jars.ivy=/tmp/.ivy2
+      --conf spark.hadoop.dfs.replication=1
       /opt/jobs/archive_to_hdfs.py
