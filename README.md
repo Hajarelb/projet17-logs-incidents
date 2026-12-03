@@ -50,7 +50,7 @@ L'exploration complète est dans docs/exploration.md.
 - [x] Étape 1 : environnement et dépôt
 - [x] Étape 2 : exploration des données
 - [x] Étape 3 : Kafka et producteur
-- [ ] Étape 4 : archivage HDFS
+- [x] Étape 4 : archivage HDFS
 - [ ] Étape 5 : Spark Structured Streaming
 - [ ] Étape 6 : Elasticsearch
 - [ ] Étape 7 : Kibana et alerte

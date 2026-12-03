@@ -24,3 +24,18 @@
   et recréer le topic pour repartir de zéro.
 - Les lignes sont envoyées brutes : le parsing se fait dans Spark (étape 5).
 - Le producteur lit data/ : chaque membre doit avoir téléchargé les logs.
+
+## Captures
+
+Test manuel de Kafka (producteur et consommateur console, topic test) :
+
+![Test console Kafka](images/etape3-console-test.png)
+
+Envoi de l'échantillon de 1000 lignes et vérification des offsets
+(179 + 666 + 155 = 1000) :
+
+![Échantillon et offsets](images/etape3-samples-test.png)
+
+Test de débit : 100000 lignes en 0,8 s (environ 125000 lignes par seconde) :
+
+![Débit du producteur](images/etape3-debit-test.png)

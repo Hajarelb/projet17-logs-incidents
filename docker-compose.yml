@@ -18,3 +18,47 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       KAFKA_HEAP_OPTS: "-Xms512m -Xmx512m"
+
+  namenode:
+    image: apache/hadoop:3.3.6
+    container_name: namenode
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports:
+      - "9870:9870"
+    env_file:
+      - ./hadoop.env
+    environment:
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"
+      HADOOP_HEAPSIZE_MAX: 512m
+
+  datanode:
+    image: apache/hadoop:3.3.6
+    container_name: datanode
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    env_file:
+      - ./hadoop.env
+    environment:
+      HADOOP_HEAPSIZE_MAX: 512m
+    depends_on:
+      - namenode
+
+  spark-archiver:
+    image: apache/spark:3.5.3
+    container_name: spark-archiver
+    profiles: ["jobs"]
+    depends_on:
+      - kafka
+      - namenode
+      - datanode
+    volumes:
+      - ./spark:/opt/jobs:ro
+    command: >
+      /opt/spark/bin/spark-submit
+      --master local[2]
+      --driver-memory 1g
+      --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3
+      --conf spark.jars.ivy=/tmp/.ivy2
+      --conf spark.hadoop.dfs.replication=1
+      /opt/jobs/archive_to_hdfs.py
