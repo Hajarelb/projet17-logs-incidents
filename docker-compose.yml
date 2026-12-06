@@ -1,3 +1,7 @@
+volumes:
+  namenode-data:
+  datanode-data:
+
 services:
   kafka:
     image: apache/kafka:3.9.0
@@ -23,6 +27,9 @@ services:
     image: apache/hadoop:3.3.6
     container_name: namenode
     hostname: namenode
+    user: root
+    volumes:
+      - namenode-data:/tmp/hadoop-root
     command: ["hdfs", "namenode"]
     ports:
       - "9870:9870"
@@ -36,6 +43,9 @@ services:
     image: apache/hadoop:3.3.6
     container_name: datanode
     hostname: datanode
+    user: root
+    volumes:
+      - datanode-data:/tmp/hadoop-root
     command: ["hdfs", "datanode"]
     env_file:
       - ./hadoop.env
@@ -54,6 +64,7 @@ services:
       - datanode
     volumes:
       - ./spark:/opt/jobs:ro
+      - ./.ivy2-cache:/tmp/.ivy2
     command: >
       /opt/spark/bin/spark-submit
       --master local[2]
@@ -62,3 +73,30 @@ services:
       --conf spark.jars.ivy=/tmp/.ivy2
       --conf spark.hadoop.dfs.replication=1
       /opt/jobs/archive_to_hdfs.py
+
+  spark-error-rate:
+    image: apache/spark:3.5.3
+    profiles: ["jobs"]
+    depends_on:
+      - kafka
+      - namenode
+      - datanode
+    environment:
+      ERROR_THRESHOLD: "0.01"
+      MIN_REQUESTS: "30"
+      WINDOW_DURATION: "5 minutes"
+      SLIDE_DURATION: "1 minute"
+      WATERMARK: "10 minutes"
+      STARTING_OFFSETS: "earliest"
+    volumes:
+      - ./spark:/opt/jobs:ro
+    command: >
+      /opt/spark/bin/spark-submit
+      --master local[2]
+      --driver-memory 1g
+      --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3
+      --conf spark.jars.ivy=/tmp/.ivy2
+      --conf spark.hadoop.dfs.replication=1
+      --conf spark.sql.shuffle.partitions=4
+      --conf spark.sql.session.timeZone=UTC
+      /opt/jobs/error_rate_stream.py
