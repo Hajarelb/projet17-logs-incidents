@@ -19,3 +19,4 @@ volumes/
 .DS_Store
 .vscode/
 .idea/
+.ivy2-cache/
