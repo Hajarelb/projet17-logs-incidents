@@ -32,6 +32,10 @@ def parse_args():
         "--limit", type=int, default=0,
         help="nombre maximum de lignes à envoyer (0 = tout)",
     )
+    parser.add_argument(
+        "--round-robin", type=int, default=0,
+        help="nombre de partitions : répartit les lignes à tour de rôle (0 = désactivé)",
+    )
     return parser.parse_args()
 
 
@@ -67,8 +71,19 @@ def main():
     for line in lines:
         while True:
             try:
-                producer.produce(args.topic, value=line.encode("utf-8"),
-                                 on_delivery=on_delivery)
+                if args.round_robin:
+                    producer.produce(
+                        args.topic,
+                        value=line.encode("utf-8"),
+                        partition=sent % args.round_robin,
+                        on_delivery=on_delivery,
+                    )
+                else:
+                    producer.produce(
+                        args.topic,
+                        value=line.encode("utf-8"),
+                        on_delivery=on_delivery,
+                    )
                 break
             except BufferError:
                 producer.poll(0.5)

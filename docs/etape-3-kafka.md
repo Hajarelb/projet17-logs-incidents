@@ -39,3 +39,13 @@ Envoi de l'échantillon de 1000 lignes et vérification des offsets
 Test de débit : 100000 lignes en 0,8 s (environ 125000 lignes par seconde) :
 
 ![Débit du producteur](images/etape3-debit-test.png)
+
+## Évolution (étape 5)
+
+Le producteur dispose de l'option --round-robin N : les lignes sont placées à
+tour de rôle dans les N partitions. Sans elle, la bibliothèque envoie de gros
+blocs dans une même partition, et les partitions se désalignent en temps
+d'événement lors d'un rejeu d'historique (voir docs/etape-5-spark-streaming.md).
+L'option --limit permet aussi de n'envoyer que les N premières lignes.
+
+Rejeu complet : python producer/producer.py data/NASA_access_log_Jul95 data/NASA_access_log_Aug95 --rate 0 --round-robin 3

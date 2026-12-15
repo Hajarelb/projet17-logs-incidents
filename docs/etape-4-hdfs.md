@@ -28,8 +28,9 @@
 - Le job utilise trigger availableNow : il s'arrête quand tout est archivé.
 - Le checkpoint est dans HDFS (/checkpoints/archive_raw) : pour réarchiver
   depuis zéro, supprimer ce dossier ET /logs/nasa/raw.
-- "docker compose down" supprime les conteneurs et donc les données HDFS
-  (pas de volumes). Utiliser "docker compose stop" pour garder les données.
+- HDFS utilise deux volumes nommés (namenode-data et datanode-data) : les
+  données survivent à "docker compose stop" et à "docker compose down".
+  Seul "docker compose down -v" les supprime.
 - Les droits 777 sur /logs et /checkpoints sont réservés à ce TP local.
 
 ## Résultats de validation
