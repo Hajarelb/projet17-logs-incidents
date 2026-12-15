@@ -22,6 +22,7 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       KAFKA_HEAP_OPTS: "-Xms512m -Xmx512m"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
 
   namenode:
     image: apache/hadoop:3.3.6
