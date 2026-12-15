@@ -58,9 +58,32 @@ L'exploration complète est dans docs/exploration.md.
 
 ## Démarrage rapide
 
-    docker compose up -d
+Prérequis : Docker Desktop, WSL/Ubuntu, Python 3 et les logs NASA dans data/.
+
+    ./scripts/demarrer.sh                   # démarre Docker et attend HDFS
+    ./scripts/reset-pipeline.sh --archive   # crée les topics et les dossiers HDFS (première fois)
     python3 -m venv .venv && source .venv/bin/activate
     pip install -r producer/requirements.txt
-    python producer/producer.py samples/nasa_sample_1000.txt --rate 500
+    python producer/producer.py data/NASA_access_log_Jul95 data/NASA_access_log_Aug95 --rate 0 --round-robin 3
+    docker compose run --rm spark-archiver      # archive brute dans HDFS
+    docker compose run --rm spark-error-rate    # taux d'erreur glissant (Ctrl+C pour arrêter)
 
-Voir docs/etape-3-kafka.md pour le détail.
+Contrôle des résultats :
+
+    docker exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic error-rates --from-beginning --timeout-ms 15000 > data/fenetres.json 2>/dev/null
+    python3 scripts/verifier_fenetres.py data/fenetres.json
+
+Points d'attention :
+
+- Toujours rejouer l'historique avec --round-robin 3, sinon les partitions
+  Kafka se désalignent et des fenêtres sont perdues (voir docs/etape-5-spark-streaming.md).
+- Arrêter les services avec "docker compose stop" ; ne jamais utiliser
+  "docker compose down -v" (supprime les données Kafka et HDFS).
+
+## Documentation
+
+- docs/exploration.md : exploration des logs NASA
+- docs/etape-3-kafka.md : Kafka et producteur
+- docs/etape-4-hdfs.md : archivage brut dans HDFS
+- docs/etape-5-spark-streaming.md : taux d'erreur glissant et validation
+- docs/seuils-alerte.md : choix du seuil d'alerte
