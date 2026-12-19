@@ -25,6 +25,7 @@ et indexer les logs pour une recherche a posteriori.
     data/            logs NASA (non versionnés, à télécharger)
     samples/         petit échantillon de 1000 lignes pour les tests
     producer/        producteur Kafka (rejeu des logs)
+    indexer/         indexeurs Kafka vers Elasticsearch
     spark/           job Spark Structured Streaming
     elasticsearch/   configuration et index
     kibana/          export du tableau de bord
@@ -52,7 +53,7 @@ L'exploration complète est dans docs/exploration.md.
 - [x] Étape 3 : Kafka et producteur
 - [x] Étape 4 : archivage HDFS
 - [x] Étape 5 : Spark Structured Streaming
-- [ ] Étape 6 : Elasticsearch
+- [x] Étape 6 : Elasticsearch
 - [ ] Étape 7 : Kibana et alerte
 - [ ] Étape 8 : documentation finale
 
@@ -86,4 +87,5 @@ Points d'attention :
 - docs/etape-3-kafka.md : Kafka et producteur
 - docs/etape-4-hdfs.md : archivage brut dans HDFS
 - docs/etape-5-spark-streaming.md : taux d'erreur glissant et validation
+- docs/etape-6-elasticsearch.md : indexation dans Elasticsearch et recherche des logs
 - docs/seuils-alerte.md : choix du seuil d'alerte
