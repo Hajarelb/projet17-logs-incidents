@@ -54,7 +54,7 @@ L'exploration complète est dans docs/exploration.md.
 - [x] Étape 4 : archivage HDFS
 - [x] Étape 5 : Spark Structured Streaming
 - [x] Étape 6 : Elasticsearch
-- [ ] Étape 7 : Kibana et alerte
+- [x] Étape 7 : Kibana et alerte
 - [ ] Étape 8 : documentation finale
 
 ## Démarrage rapide
