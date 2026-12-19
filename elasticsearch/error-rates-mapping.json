@@ -1,0 +1,13 @@
+{
+  "settings": { "number_of_shards": 1, "number_of_replicas": 0 },
+  "mappings": {
+    "properties": {
+      "window_start": { "type": "date" },
+      "window_end":   { "type": "date" },
+      "total":        { "type": "integer" },
+      "errors_5xx":   { "type": "integer" },
+      "error_rate":   { "type": "float" },
+      "alert":        { "type": "boolean" }
+    }
+  }
+}

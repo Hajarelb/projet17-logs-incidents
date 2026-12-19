@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "refresh_interval": "30s"
+  },
+  "mappings": {
+    "properties": {
+      "@timestamp": { "type": "date" },
+      "host":       { "type": "keyword" },
+      "method":     { "type": "keyword" },
+      "path":       { "type": "keyword", "ignore_above": 1024 },
+      "protocol":   { "type": "keyword" },
+      "status":     { "type": "short" },
+      "bytes":      { "type": "long" },
+      "request":    { "type": "text" }
+    }
+  }
+}
